@@ -223,6 +223,15 @@ function processMessage(msg) {
     }
 }
 
+// must match the type logic in createState: every non-iButton property with "PIO" is boolean
+function isBooleanWire(wire) {
+    return !wire.iButton && !!wire.property && wire.property.includes('PIO');
+}
+
+function errorToString(err) {
+    return err && err.message ? err.message : (typeof err === 'object' ? JSON.stringify(err) : String(err));
+}
+
 function writeWire(wire, value) {
     if (wire) {
         let property = wire.property || 'temperature';
@@ -248,8 +257,8 @@ function writeWire(wire, value) {
                 }
                 // no idea what is received here
                 if (err) {
-                    adapter.log.warn(`Cannot write value of /${wire.id}/${property}: ${JSON.stringify(err)}`);
-                    adapter.setState(`wires.${wire._name}`, {val: 0, ack: true, q: 0x84});
+                    adapter.log.warn(`Cannot write value of /${wire.id}/${property}: ${errorToString(err)}`);
+                    adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x84});
                 } else {
                     // ALL is like "0,1"
                     if (property.includes('.ALL')) {
@@ -272,8 +281,8 @@ function writeWire(wire, value) {
             fs.writeFile(pathFile, val, (err/*, written*/) => {
                 if (err) {
                     // Write error
-                    adapter.log.warn(`Cannot write value of ${pathFile}: ${JSON.stringify(err)}`);
-                    adapter.setState(`wires.${wire._name}`, {val: 0, ack: true, q: 0x84});
+                    adapter.log.warn(`Cannot write value of ${pathFile}: ${errorToString(err)}`);
+                    adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x84});
                 } else {
                     // ALL is like "0,1"
                     if (property.includes('.ALL')) {
@@ -367,7 +376,7 @@ function readWire(wire) {
                             } else {
                                 adapter.log.info(`Cannot parse value of /${wire.id}/${wire.property || 'temperature'}: ${result.value}`);
                                 if (!adapter.config.noStateChangeOnError) {
-                                    adapter.setState(`wires.${wire._name}`, {val: 0, ack: true, q: 0x42}); // sensor reports nonsense
+                                    adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x42}); // sensor reports nonsense
                                 }
                             }
                         }
@@ -377,7 +386,7 @@ function readWire(wire) {
                         adapter.setState(`wires.${wire._name}`, {val: false, ack: true, q: 0}); // sensor reports error
                     } else {
                         if (!adapter.config.noStateChangeOnError) {
-                            adapter.setState(`wires.${wire._name}`, {val: 0, ack: true, q: 0x84}); // sensor reports error
+                            adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x84}); // sensor reports error
                         }
                         adapter.log.info(`Cannot read value of /${wire.id}/${wire.property || 'temperature'}: ${err}`);
                     }
@@ -413,7 +422,7 @@ function readWire(wire) {
                         } else {
                             adapter.log.info(`Cannot parse value of ${pathFile}: ${result}`);
                             if (!adapter.config.noStateChangeOnError) {
-                                adapter.setState(`wires.${wire._name}`, {val: 0, ack: true, q: 0x42}); // sensor reports nonsense
+                                adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x42}); // sensor reports nonsense
                             }
                         }
                     }
@@ -423,7 +432,7 @@ function readWire(wire) {
                     adapter.setState(`wires.${wire._name}`, {val: false, ack: true, q: 0}); // sensor reports error
                 } else {
                     if (!adapter.config.noStateChangeOnError) {
-                        adapter.setState(`wires.${wire._name}`, {val: 0, ack: true, q: 0x84}); // sensor reports error
+                        adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x84}); // sensor reports error
                     }
                     adapter.log.info(`Cannot read value of ${pathFile}: ${err}`);
                 }

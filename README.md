@@ -40,6 +40,9 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Fixed wrong value type (number instead of boolean) for PIO states on read/write errors and improved error logging (#161)
+
 ### 0.7.4 (2026-11-30)
 - (@GermanBluefox) Publish to npm with trusted publishing. Version 0.7.3 was not published, because the npm token was no longer valid. This version contains the changes of 0.7.1 to 0.7.3
 
