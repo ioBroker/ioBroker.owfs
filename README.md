@@ -43,6 +43,7 @@ http://sourceforge.net/projects/owfs/
 
 ### **WORK IN PROGRESS**
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
+- (GermanBluefox) Fixed wrong value type (number instead of boolean) for PIO states on read/write errors and improved error logging (#161)
 
 ### 0.7.0 (2022-04-25)
 * IMPORTANT: Requires now at least js-controller 2.0
