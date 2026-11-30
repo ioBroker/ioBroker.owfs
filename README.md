@@ -40,6 +40,9 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Version 0.7.2 was not published either, because mocha 10 does not run on Node.js 26. This version contains the changes of 0.7.1 and 0.7.2 (mocha 12)
+
 ### 0.7.2 (2026-11-30)
 - (@GermanBluefox) Version 0.7.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
 
