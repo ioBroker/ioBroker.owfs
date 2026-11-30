@@ -1,4 +1,7 @@
 # Older changes
+## 0.6.2 (2019-10-29)
+* (RustyThePropellerHead) Improved data integrity when reading from local OWFS via a file system
+
 ## 0.6.1 (2018-07-11)
 * (bluefox) compact mode supported
 * (lvogt) Added data points counter.A/.B/.ALL from DS2423 to config page

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "owfs",
-    "version": "0.7.1",
+    "version": "0.7.2",
     "news": {
+      "0.7.2": {
+        "en": "Version 0.7.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)",
+        "de": "Version 0.7.1 wurde nicht veröffentlicht, da die Integrationstests mit JS-Controller 8 versagten. Diese Version hat Änderungen (`@iobroker /testing` 6.3.4)",
+        "ru": "Версия 0.7.1 не была опубликована из-за неудачных интеграционных тестов js-controller 8. Эта версия содержит изменения (`@iobroker /testing` 6.3.4)",
+        "pt": "A versão 0.7.1 não foi publicada porque o teste de integração falhou com o js-controller 8. Esta versão contém mudanças (`@iobroker /testing` 6.3.4)",
+        "nl": "Versie 0.7.1 is niet gepubliceerd omdat de integratietests met js-controller 8 zijn mislukt. Deze versie bevat de wijzigingen (`@iobroker /testing` 6.3.4)",
+        "fr": "La version 0.7.1 n'a pas été publiée car ses tests d'intégration ont échoué avec js-controller 8. Cette version inclut ses modifications (@iobroker /testing `6.3.4)",
+        "it": "La versione 0.7.1 non è stata pubblicata perché i test sono falliti con js-controller 8. Questa versione è modificata (`@iobroker /testing` 6.3.4)",
+        "es": "La versión 0.7.1 no se publicó porque sus pruebas de integración fallaron con js-controller 8. Esta versión contiene sus cambios (`@iobroker /testing` 6.3.4)",
+        "pl": "Wersja 0.7.1 nie została opublikowana, ponieważ testy integracyjne nie powiodły się z js-controller 8. Ta wersja zawiera swoje zmiany (`@iobroker /testing` 6.3.4)",
+        "uk": "Версія 0.7.1 не була опублікована, оскільки її інтеграційні тести провалилися з js-контролером 8. Ця версія містить свої зміни (`@iobroker /testing` 6.3.4)",
+        "zh-cn": "版本 0.7.1 未发布，因为其集成测试在 js-controller 8 中失败。此版本包含其更改（`@iobroker /testing` 6.3.4）"
+      },
       "0.7.1": {
         "en": "The port of the owserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)\nAdapter requires js-controller >= 6.0.11 now.",
         "de": "Der Port des OWServers (`native.port`) wird von JS-Controller 8 nicht mehr als Instanz-Port aufgeführt (`common.declareUsedResources: false`)\nAdapter benötigt jetzt JS-Controller >= 6.0.11.",
@@ -75,18 +88,6 @@
         "es": "modo compacto compatible",
         "pl": "obsługiwany tryb kompaktowy",
         "zh-cn": "支持紧凑模式"
-      },
-      "0.5.0": {
-        "en": "Ready for Admin3",
-        "de": "Bereit für Admin3",
-        "ru": "Готово для администратора3",
-        "pt": "Pronto para Admin3",
-        "nl": "Klaar voor Admin3",
-        "fr": "Prêt pour Admin3",
-        "it": "Pronto per Admin3",
-        "es": "Listo para Admin3",
-        "pl": "Gotowy na administratora3",
-        "zh-cn": "准备好管理员3"
       }
     },
     "titleLang": {

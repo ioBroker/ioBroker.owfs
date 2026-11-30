@@ -40,7 +40,7 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.7.2 (2026-11-30)
 - (@GermanBluefox) Version 0.7.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
 
 ### 0.7.1 (2026-11-30)
@@ -57,9 +57,6 @@ http://sourceforge.net/projects/owfs/
 
 ### 0.6.3 (2020-01-23)
 * (INgo Rah) Added the alarm state handling
-
-### 0.6.2 (2019-10-29)
-* (RustyThePropellerHead) Improved data integrity when reading from local OWFS via a file system
 
 ## License
 
