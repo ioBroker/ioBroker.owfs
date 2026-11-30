@@ -42,6 +42,7 @@ http://sourceforge.net/projects/owfs/
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) The port of the owserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 
 ### 0.7.0 (2022-04-25)

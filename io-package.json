@@ -121,6 +121,7 @@
     },
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "declareUsedResources": false,
     "availableModes": [
       "daemon"
     ],
