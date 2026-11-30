@@ -40,6 +40,9 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Version 0.7.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
+
 ### 0.7.1 (2026-11-30)
 - (@GermanBluefox) The port of the owserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
