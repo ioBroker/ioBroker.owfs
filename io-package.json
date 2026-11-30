@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "owfs",
-    "version": "0.7.3",
+    "version": "0.7.4",
     "news": {
+      "0.7.4": {
+        "en": "Publish to npm with trusted publishing. Version 0.7.3 was not published, because the npm token was no longer valid. This version contains the changes of 0.7.1 to 0.7.3",
+        "de": "Veröffentlichen Sie auf NPM mit Trusted Publishing. Version 0.7.3 wurde nicht veröffentlicht, da das NPM-Token nicht mehr gültig war. Diese Version enthält Änderungen von 0.7.1 zu 0.7.3",
+        "ru": "Публикуйте в npm с помощью надежной публикации. Версия 0.7.3 не была опубликована, поскольку токен npm больше не действителен. Эта версия содержит изменения с 0.7.1 до 0.7.3",
+        "pt": "Publique no npm de forma confiável. A versão 0.7.3 não foi publicada porque o token npm não era mais válido. Esta versão contém mudanças de 0.7.1 a 0.7.3",
+        "nl": "Publiceer naar npm met Trusted Publishing. Versie 0.7.3 is niet gepubliceerd omdat het npm-token niet langer geldig was. Deze versie bevat de wijzigingen van 0.7.1 naar 0.7.3",
+        "fr": "Publiez sur npm avec Trusted Publishing. La version 0.7.3 n'a pas été publiée, car le jeton npm n'était plus valide. Cette version contient les modifications de 0.7.1 à 0.7.3",
+        "it": "Pubblica su npm con editore affidabile. La versione 0.7.3 non è stata pubblicata perché il token npm non è più valido. Questa versione è modificata da 0.7.1 a 0.7.3",
+        "es": "Publique en npm con publicaciones fiables. La versión 0.7.3 no se publicó porque el token npm ya no era válido. Esta versión contiene los cambios de 0.7.1 a 0.7.3",
+        "pl": "Publikuj do npm z zaufanym publikowaniem. Wersja 0.7.3 nie została opublikowana, ponieważ token npm nie był już ważny. Ta wersja zawiera zmiany od 0.7.1 do 0.7.3",
+        "uk": "Публікуйте в npm з довіреною публікацією. Версія 0.7.3 не була опублікована, оскільки токен npm більше не був дійсним. Ця версія містить зміни від 0.7.1 до 0.7.3",
+        "zh-cn": "使用可信发布到 npm。版本 0.7.3 未发布，因为 npm 令牌不再有效。此版本包含 0.7.1 到 0.7.3 的更改"
+      },
       "0.7.3": {
         "en": "Version 0.7.2 was not published either, because mocha 10 does not run on Node.js 26. This version contains the changes of 0.7.1 and 0.7.2 (mocha 12)",
         "de": "Version 0.7.2 wurde auch nicht veröffentlicht, da Mocha 10 nicht auf Node.js 26 läuft. Diese Version enthält Änderungen von 0.7.1 und 0.7.2 (Mokka 12)",
@@ -77,18 +90,6 @@
         "es": "Se agregó el manejo del estado de alarma",
         "pl": "Dodano obsługę stanu alarmowego",
         "zh-cn": "添加了警报状态处理"
-      },
-      "0.6.2": {
-        "en": "Improved data integrity when reading from local OWFS via file system",
-        "de": "Verbesserte Datenintegrität beim Lesen von lokalem OWFS über das Dateisystem",
-        "ru": "Улучшена целостность данных при чтении из локальной OWFS через файловую систему",
-        "pt": "Integridade de dados aprimorada ao ler do OWFS local via sistema de arquivos",
-        "nl": "Verbeterde gegevensintegriteit bij lezen van lokale OWFS via bestandssysteem",
-        "fr": "Amélioration de l'intégrité des données lors de la lecture à partir d'OWFS local via le système de fichiers",
-        "it": "Migliore integrità dei dati durante la lettura da OWFS locale tramite file system",
-        "es": "Integridad de datos mejorada cuando se lee desde OWFS local a través del sistema de archivos",
-        "pl": "Poprawiona integralność danych podczas odczytu z lokalnego OWFS przez system plików",
-        "zh-cn": "通过文件系统从本地OWFS读取时，提高了数据完整性"
       }
     },
     "titleLang": {

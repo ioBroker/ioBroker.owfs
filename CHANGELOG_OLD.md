@@ -1,4 +1,7 @@
 # Older changes
+## 0.6.4 (2020-01-26)
+* (CC1337) Added option to not log 85°C readings. They appear if a DS18B20 has a power failure and returns this initial register value.
+
 ## 0.6.3 (2020-01-23)
 * (INgo Rah) Added the alarm state handling
 
