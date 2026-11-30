@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "owfs",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "news": {
+      "0.7.1": {
+        "en": "The port of the owserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)\nAdapter requires js-controller >= 6.0.11 now.",
+        "de": "Der Port des OWServers (`native.port`) wird von JS-Controller 8 nicht mehr als Instanz-Port aufgeführt (`common.declareUsedResources: false`)\nAdapter benötigt jetzt JS-Controller >= 6.0.11.",
+        "ru": "Порт сервера owserver (`native.port`) больше не указан js-controller 8 как порт, используемый экземпляром (`common.declareUsedResources: false`)\nТеперь для адаптера требуется js-контроллер >= 6.0.11.",
+        "pt": "O port do owserver (`native.port`) não é mais listado pelo js-controller 8 como porta usada pela instância (`common.declareusedResources: false`)\nO adaptador exige js-controller >= 6.0.11.",
+        "nl": "De poort van de owserver (`native.port`) wordt door js-controller 8 niet langer vermeld als poort die door de instantie wordt gebruikt (`common.declareUsedResources: false`)\nVoor de adapter is nu een js-controller >= 6.0.11 nodig.",
+        "fr": "Le port du serveur owserver (`native.port`) n'est plus répertorié par js-controller 8 comme port utilisé par l'instance (`common.DeclarUsedResources : false`)\nAdapter nécessite JS-Controller >= 6.0.11.",
+        "it": "La porta dell'owserver (native.port) non è più elencata da js-controller 8 come porta usata dall'istanza (common.declareUsedResources: false)\nAdapter richiede js-controller >= 6.0.11 ora.",
+        "es": "El puerto del owserver (`native.port`) ya no aparece en js-controller 8 como puerto utilizado por la instancia (`common.declareUsedResources: false`)\nEl adaptador ahora requiere js-controller >= 6.0.11.",
+        "pl": "Port serwera owserver (`native.port`) nie jest już wymieniany przez js-controller 8 jako port używany przez instancję (`common.declareUsedResources: false ')\nAdapter wymaga teraz kontrolera js->= 6.0.11.",
+        "uk": "Порт owserver (`native.port`) більше не вказано js-контролером 8 як порт, який використовується екземпляром (`common.declareusedResources: false`)\nДля адаптера зараз потрібен js-контролер >= 6.0.11.",
+        "zh-cn": "js-controller 8 不再将 owserver（`native.port`）的端口列为实例使用的端口（`common.DeclareUsedResources': false）\n适配器现在需要 js-controller >= 6.0.11。"
+      },
       "0.7.0": {
         "en": "IMPORTANT: Requires now at least js-controller 2.0\nignore 85 degree error value for file system too\nAdd sentry for crash reporting",
         "de": "WICHTIG: Benötigt jetzt mindestens js-controller 2.0\nIgnorieren Sie auch den 85-Grad-Fehlerwert für das Dateisystem\nSentry für Absturzberichte hinzufügen",
@@ -74,18 +87,6 @@
         "es": "Listo para Admin3",
         "pl": "Gotowy na administratora3",
         "zh-cn": "准备好管理员3"
-      },
-      "0.4.1": {
-        "en": "fix translation",
-        "de": "Übersetzung verbessert",
-        "ru": "fix translation",
-        "pt": "corrigir tradução",
-        "nl": "vertaling repareren",
-        "fr": "corriger la traduction",
-        "it": "correggere la traduzione",
-        "es": "corregir la traducción",
-        "pl": "napraw tłumaczenie",
-        "zh-cn": "修复翻译"
       }
     },
     "titleLang": {
