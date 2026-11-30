@@ -1,4 +1,7 @@
 # Older changes
+## 0.6.3 (2020-01-23)
+* (INgo Rah) Added the alarm state handling
+
 ## 0.6.2 (2019-10-29)
 * (RustyThePropellerHead) Improved data integrity when reading from local OWFS via a file system
 

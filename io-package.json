@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "owfs",
-    "version": "0.7.2",
+    "version": "0.7.3",
     "news": {
+      "0.7.3": {
+        "en": "Version 0.7.2 was not published either, because mocha 10 does not run on Node.js 26. This version contains the changes of 0.7.1 and 0.7.2 (mocha 12)",
+        "de": "Version 0.7.2 wurde auch nicht veröffentlicht, da Mocha 10 nicht auf Node.js 26 läuft. Diese Version enthält Änderungen von 0.7.1 und 0.7.2 (Mokka 12)",
+        "ru": "Версия 0.7.2 также не была опубликована, потому что mocha 10 не работает на Node.js 26. Эта версия содержит изменения 0.7.1 и 0.7.2 (mocha 12)",
+        "pt": "A versão 0.7.2 também não foi publicada, pois o mocha 10 não roda no Node.js 26. Esta versão contém as mudanças de 0.7.1 e 0.7.2 (mocha 12)",
+        "nl": "Versie 0.7.2 is ook niet gepubliceerd, omdat mocha 10 niet draait op Node.js 26. Deze versie bevat de wijzigingen van 0.7.1 en 0.7.2 (mokka 12)",
+        "fr": "La version 0.7.2 n'a pas été publiée non plus, car Mocha 10 ne tourne pas sur Node.js 26. Cette version contient les modifications de 0.7.1 et 0.7.2 (mocha 12)",
+        "it": "Nemmeno la versione 0.7.2 è stata pubblicata, perché mocha 10 non gira su Node.js 26. Questa versione contiene le modifiche 0.7.1 e 0.7.2 (moka 12)",
+        "es": "La versión 0.7.2 tampoco se publicó, porque mocha 10 no funciona en Node.js 26. Esta versión contiene los cambios de 0.7.1 y 0.7.2 (mocha 12)",
+        "pl": "Wersja 0.7.2 również nie została opublikowana, ponieważ mocha 10 nie działa na Node.js 26. Ta wersja zawiera zmiany 0.7.1 i 0.7.2 (mokka 12)",
+        "uk": "Версія 0.7.2 також не була опублікована, оскільки mocha 10 не працює на Node.js 26. Ця версія містить зміни 0.7.1 та 0.7.2 (мокка 12)",
+        "zh-cn": "0.7.2 版本也没有发布，因为 mocha 10 无法在 Node.js 26 上运行。此版本包含 0.7.1 和 0.7.2（摩卡 12）的更改"
+      },
       "0.7.2": {
         "en": "Version 0.7.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)",
         "de": "Version 0.7.1 wurde nicht veröffentlicht, da die Integrationstests mit JS-Controller 8 versagten. Diese Version hat Änderungen (`@iobroker /testing` 6.3.4)",
@@ -76,18 +89,6 @@
         "es": "Integridad de datos mejorada cuando se lee desde OWFS local a través del sistema de archivos",
         "pl": "Poprawiona integralność danych podczas odczytu z lokalnego OWFS przez system plików",
         "zh-cn": "通过文件系统从本地OWFS读取时，提高了数据完整性"
-      },
-      "0.6.1": {
-        "en": "compact mode supported",
-        "de": "Kompaktmodus unterstützt",
-        "ru": "поддерживается компактный режим",
-        "pt": "modo compacto suportado",
-        "nl": "compacte modus ondersteund",
-        "fr": "mode compact pris en charge",
-        "it": "modalità compatta supportata",
-        "es": "modo compacto compatible",
-        "pl": "obsługiwany tryb kompaktowy",
-        "zh-cn": "支持紧凑模式"
       }
     },
     "titleLang": {

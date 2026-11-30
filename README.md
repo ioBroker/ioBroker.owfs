@@ -40,7 +40,7 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.7.3 (2026-11-30)
 - (@GermanBluefox) Version 0.7.2 was not published either, because mocha 10 does not run on Node.js 26. This version contains the changes of 0.7.1 and 0.7.2 (mocha 12)
 
 ### 0.7.2 (2026-11-30)
@@ -57,9 +57,6 @@ http://sourceforge.net/projects/owfs/
 
 ### 0.6.4 (2020-01-26)
 * (CC1337) Added option to not log 85°C readings. They appear if a DS18B20 has a power failure and returns this initial register value.
-
-### 0.6.3 (2020-01-23)
-* (INgo Rah) Added the alarm state handling
 
 ## License
 
