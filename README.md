@@ -41,8 +41,9 @@ http://sourceforge.net/projects/owfs/
 
 ## Changelog
 ### **WORK IN PROGRESS**
-- (@GermanBluefox) BREAKING: The adapter was refactored to TypeScript and the settings dialog to JsonConfig. Requires Node.js >= 22.19.0 and admin >= 7.0.0 now
+- (@GermanBluefox) BREAKING: The adapter was refactored to TypeScript and the settings dialog to JsonConfig. Requires Node.js >= 22.19.0 and admin >= 7.6.17 now
 - (@GermanBluefox) The list of the sensors can be sorted and filtered by name, ID and property (#26)
+- (@GermanBluefox) Added Ukrainian translations
 - (@GermanBluefox) Reading a file of the OWFS mount no longer blocks the process
 - (@GermanBluefox) Fixed wrong value type (number instead of boolean) for PIO states on read/write errors and improved error logging (#161)
 - (@GermanBluefox) Fixed: writing a value in local mode (OWFS mount) crashed the adapter (`fs.writeFile` with a number)

@@ -65,6 +65,7 @@
         "it": "IMPORTANTE: ora richiede almeno js-controller 2.0\nignora anche il valore di errore di 85 gradi per il file system\nAggiungi sentinella per la segnalazione degli arresti anomali",
         "es": "IMPORTANTE: Requiere ahora al menos js-controller 2.0\nignore el valor de error de 85 grados para el sistema de archivos también\nAgregar centinela para informes de fallas",
         "pl": "WAŻNE: wymaga teraz co najmniej js-controller 2.0\nzignoruj również wartość błędu 85 stopni dla systemu plików\nDodaj wartownika do zgłaszania awarii",
+        "uk": "ВАЖЛИВО: тепер потрібен щонайменше js-controller 2.0\nзначення помилки 85 градусів ігнорується також для файлової системи\nДодано Sentry для звітів про збої",
         "zh-cn": "重要提示：现在至少需要 js-controller 2.0\n也忽略文件系统的 85 度错误值\n为崩溃报告添加哨兵"
       },
       "0.6.4": {
@@ -77,6 +78,7 @@
         "it": "Aggiunta opzione per non registrare letture a 85 °C. Appaiono se un DS18B20 ha un'interruzione di corrente e restituisce questo valore iniziale del registro.",
         "es": "Opción agregada para no registrar lecturas de 85 °C. Aparecen si un DS18B20 tiene una falla de energía y devuelve este valor de registro inicial.",
         "pl": "Dodano opcję nie rejestrowania odczytów 85 °C. Pojawiają się, jeśli DS18B20 ma awarię zasilania i zwraca tę początkową wartość rejestru.",
+        "uk": "Додано опцію не записувати показники 85 °C. Вони з'являються, коли DS18B20 втрачає живлення і повертає це початкове значення регістра.",
         "zh-cn": "添加了不记录85°C读数的选项。如果DS18B20断电并返回该初始寄存器值，则会显示它们。"
       }
     },
@@ -90,6 +92,7 @@
       "it": "1 filo OWFS",
       "es": "1 cable OWFS",
       "pl": "1Wire OWFS",
+      "uk": "1Wire OWFS",
       "zh-cn": "1Wire OWFS"
     },
     "desc": {
@@ -102,6 +105,7 @@
       "it": "Permette di leggere i sensori 1wire",
       "es": "Permite leer 1 sensores de cable",
       "pl": "Umożliwia odczyt 1 czujników przewodowych",
+      "uk": "Дозволяє зчитувати датчики 1-wire",
       "zh-cn": "允许读取1wire传感器"
     },
     "authors": [
@@ -143,7 +147,7 @@
     ],
     "globalDependencies": [
       {
-        "admin": ">=7.0.0"
+        "admin": ">=7.6.17"
       }
     ],
     "plugins": {

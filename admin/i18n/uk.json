@@ -1,0 +1,23 @@
+{
+    "OWFS server settings": "Налаштування сервера OWFS",
+    "Wires addresses": "Адреси датчиків",
+    "Use local OWFS": "Локальний OWFS",
+    "Activate it if 1-wire runs on the same system. It is faster and does not require a TCP server.": "Увімкніть, якщо 1-wire працює на тій самій системі. Це швидше і не потребує TCP-сервера.",
+    "Path to OWFS mount": "Шлях до точки монтування OWFS",
+    "Path to the OWFS directory like '/mnt/1wire'": "Шлях до каталогу OWFS, наприклад '/mnt/1wire'",
+    "IP Address of OWFS Server": "IP-адреса сервера OWFS",
+    "Port of OWFS Server": "Порт сервера OWFS",
+    "Default poll interval(sec)": "Інтервал опитування за замовчуванням (с)",
+    "How often the inputs will be read (in seconds)": "Як часто зчитуються входи (у секундах)",
+    "Alarm poll interval(msec, 0 = off)": "Інтервал опитування тривоги (мс, 0 = вимкнено)",
+    "No state change on error": "Не змінювати стан у разі помилки",
+    "No state change on 85°C reading (initial state of DS18B20 in case of power failure)": "Не змінювати стан при показнику 85°C (початковий стан DS18B20 після втрати живлення)",
+    "Read addresses": "Зчитати адреси",
+    "Found %s sensors": "Знайдено датчиків: %s",
+    "Start or enable adapter first": "Спочатку запустіть або увімкніть адаптер",
+    "Name": "Назва",
+    "Sensor ID": "ID датчика",
+    "Property": "Властивість",
+    "iButton": "iButton",
+    "Poll interval(sec)": "Інтервал опитування (с)"
+}
