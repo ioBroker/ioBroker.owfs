@@ -16,6 +16,9 @@ updates:
       interval: 'weekly'
       timezone: 'Europe/Berlin'
     open-pull-requests-limit: 15
+    # updates of normal npm dependencies wait 7 days, security updates come immediately
+    cooldown:
+      default-days: 7
     versioning-strategy: 'increase'
     ignore:
       - dependency-name: '@types/node'

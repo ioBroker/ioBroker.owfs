@@ -78,18 +78,6 @@
         "es": "Opción agregada para no registrar lecturas de 85 °C. Aparecen si un DS18B20 tiene una falla de energía y devuelve este valor de registro inicial.",
         "pl": "Dodano opcję nie rejestrowania odczytów 85 °C. Pojawiają się, jeśli DS18B20 ma awarię zasilania i zwraca tę początkową wartość rejestru.",
         "zh-cn": "添加了不记录85°C读数的选项。如果DS18B20断电并返回该初始寄存器值，则会显示它们。"
-      },
-      "0.6.3": {
-        "en": "Added the alarm state handling",
-        "de": "Die Alarmstatusbehandlung wurde hinzugefügt",
-        "ru": "Добавлена обработка состояния тревоги",
-        "pt": "Adicionada a manipulação do estado do alarme",
-        "nl": "Alarmafhandeling toegevoegd",
-        "fr": "Ajout de la gestion de l'état d'alarme",
-        "it": "Aggiunta la gestione dello stato di allarme",
-        "es": "Se agregó el manejo del estado de alarma",
-        "pl": "Dodano obsługę stanu alarmowego",
-        "zh-cn": "添加了警报状态处理"
       }
     },
     "titleLang": {
@@ -125,6 +113,7 @@
     },
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "nogit": true,
     "declareUsedResources": false,
     "availableModes": [
       "daemon"
@@ -135,7 +124,7 @@
     "compact": true,
     "messagebox": true,
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "keywords": [
       "owfs",
@@ -150,6 +139,11 @@
     "dependencies": [
       {
         "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.0.0"
       }
     ],
     "plugins": {

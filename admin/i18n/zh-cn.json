@@ -1,0 +1,23 @@
+{
+    "OWFS server settings": "OWFS服务器设置",
+    "Wires addresses": "电线地址",
+    "Use local OWFS": "使用本地OWFS",
+    "Activate it if 1-wire runs on the same system. It is faster and does not require a TCP server.": "如果1-wire在同一系统上运行，请激活它。 它速度更快，不需要TCP服务器。",
+    "Path to OWFS mount": "OWFS挂载路径",
+    "Path to the OWFS directory like '/mnt/1wire'": "OWFS目录的路径，例如“/mnt/1wire”",
+    "IP Address of OWFS Server": "OWFS服务器的IP地址",
+    "Port of OWFS Server": "OWFS服务器的端口",
+    "Default poll interval(sec)": "默认轮询间隔（秒）",
+    "How often the inputs will be read (in seconds)": "输入的读取频率（以秒为单位）",
+    "Alarm poll interval(msec, 0 = off)": "警报轮询间隔（毫秒，0 =关闭）",
+    "No state change on error": "错误无状态变化",
+    "No state change on 85°C reading (initial state of DS18B20 in case of power failure)": "85°C读数无状态变化（断电时DS18B20的初始状态）",
+    "Read addresses": "读取地址",
+    "Found %s sensors": "找到%s个传感器",
+    "Start or enable adapter first": "首先启动或启用适配器OWFS",
+    "Name": "名称",
+    "Sensor ID": "传感器ID",
+    "Property": "属性",
+    "iButton": "按键",
+    "Poll interval(sec)": "轮询间隔（秒）"
+}

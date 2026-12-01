@@ -1,0 +1,23 @@
+{
+    "OWFS server settings": "OWFS-serverinstellingen",
+    "Wires addresses": "Draden adressen",
+    "Use local OWFS": "Gebruik lokale OWFS",
+    "Activate it if 1-wire runs on the same system. It is faster and does not require a TCP server.": "Activeer het als 1-draads op hetzelfde systeem werkt. Het is sneller en vereist geen TCP-server.",
+    "Path to OWFS mount": "Pad naar OWFS-koppeling",
+    "Path to the OWFS directory like '/mnt/1wire'": "Pad naar de OWFS-map zoals '/mnt/1wire'",
+    "IP Address of OWFS Server": "IP-adres van OWFS-server",
+    "Port of OWFS Server": "Poort van OWFS-server",
+    "Default poll interval(sec)": "Standaard poll interval (sec)",
+    "How often the inputs will be read (in seconds)": "Hoe vaak de ingangen worden gelezen (in seconden)",
+    "Alarm poll interval(msec, 0 = off)": "Alarm poll interval (msec, 0 = uit)",
+    "No state change on error": "Geen statusverandering bij fout",
+    "No state change on 85°C reading (initial state of DS18B20 in case of power failure)": "Geen statusverandering bij 85 °C-meting (initiële status van DS18B20 in geval van stroomuitval)",
+    "Read addresses": "Lees adressen",
+    "Found %s sensors": "%s sensoren gevonden",
+    "Start or enable adapter first": "Start of schakel eerst adapter-OWFS in",
+    "Name": "Naam",
+    "Sensor ID": "Sensor ID",
+    "Property": "Eigendom",
+    "iButton": "iButton",
+    "Poll interval(sec)": "Poll interval (sec)"
+}

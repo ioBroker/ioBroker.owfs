@@ -1,21 +1,34 @@
 {
-    "type": "tabs",
     "i18n": true,
+    "type": "tabs",
     "items": {
         "_main": {
             "type": "panel",
             "label": "OWFS server settings",
             "items": {
+                "_logo": {
+                    "type": "staticImage",
+                    "src": "owfs.png",
+                    "style": {
+                        "width": 64,
+                        "height": 64
+                    },
+                    "sm": 12
+                },
                 "local": {
+                    "newLine": true,
                     "type": "checkbox",
                     "label": "Use local OWFS",
+                    "help": "Activate it if 1-wire runs on the same system. It is faster and does not require a TCP server.",
                     "sm": 12,
-                    "md": 4
+                    "md": 8
                 },
                 "path": {
                     "newLine": true,
                     "type": "text",
                     "label": "Path to OWFS mount",
+                    "help": "Path to the OWFS directory like '/mnt/1wire'",
+                    "hidden": "!data.local",
                     "sm": 12,
                     "md": 4
                 },
@@ -23,6 +36,7 @@
                     "newLine": true,
                     "type": "text",
                     "label": "IP Address of OWFS Server",
+                    "hidden": "!!data.local",
                     "sm": 12,
                     "md": 4
                 },
@@ -31,6 +45,7 @@
                     "min": 1,
                     "max": 65535,
                     "label": "Port of OWFS Server",
+                    "hidden": "!!data.local",
                     "sm": 12,
                     "md": 4
                 },
@@ -39,8 +54,8 @@
                     "type": "number",
                     "min": 0,
                     "max": 100000,
-                    "label": "Poll interval",
-                    "help": "seconds",
+                    "label": "Default poll interval(sec)",
+                    "help": "How often the inputs will be read (in seconds)",
                     "sm": 12,
                     "md": 4
                 },
@@ -48,8 +63,7 @@
                     "type": "number",
                     "min": 0,
                     "max": 100000,
-                    "label": "Alarm poll interval",
-                    "help": "milliseconds, 0 = off",
+                    "label": "Alarm poll interval(msec, 0 = off)",
                     "sm": 12,
                     "md": 4
                 },
@@ -62,10 +76,9 @@
                 },
                 "noStateChangeOn85C": {
                     "type": "checkbox",
-                    "label": "No state change on 85°C reading",
-                    "help": "Initial state of DS18B20 in case of power failure",
+                    "label": "No state change on 85°C reading (initial state of DS18B20 in case of power failure)",
                     "sm": 12,
-                    "md": 4
+                    "md": 8
                 }
             }
         },
@@ -76,11 +89,29 @@
                 "_readAddresses": {
                     "type": "sendTo",
                     "command": "readdir",
-                    "label": "refresh",
-                    "jsonData": "{ \"local\": ${!!data.local}, \"path\": \"${data.path}\", \"ip\": \"${data.ip}\", \"port\": ${data.port} }"
+                    "label": "Read addresses",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "useNative": true,
+                    "disabled": "!_alive",
+                    "jsonData": "{\"local\": ${!!data.local}, \"path\": ${JSON.stringify(data.path || '')}, \"ip\": ${JSON.stringify(data.ip || '')}, \"port\": ${JSON.stringify(data.port || '')}, \"wires\": ${JSON.stringify(data.wires || [])}}",
+                    "result": {
+                        "found": "Found %s sensors"
+                    },
+                    "sm": 12,
+                    "md": 4
+                },
+                "_notAlive": {
+                    "type": "staticText",
+                    "text": "Start or enable adapter first",
+                    "hidden": "_alive",
+                    "sm": 12,
+                    "md": 8
                 },
                 "wires": {
+                    "newLine": true,
                     "type": "table",
+                    "sm": 12,
                     "showSecondAddAt": 10,
                     "export": true,
                     "import": true,
@@ -88,32 +119,38 @@
                         {
                             "type": "text",
                             "attr": "name",
-                            "label": "Name"
+                            "title": "Name",
+                            "width": "20%",
+                            "filter": true,
+                            "sort": true
                         },
                         {
                             "type": "text",
                             "attr": "id",
-                            "label": "ID",
-                            "width": "20%"
+                            "title": "Sensor ID",
+                            "filter": true,
+                            "sort": true
                         },
                         {
                             "type": "text",
                             "attr": "property",
-                            "label": "Property",
-                            "width": 120
+                            "title": "Property",
+                            "width": 140,
+                            "filter": true,
+                            "sort": true
                         },
                         {
                             "type": "checkbox",
                             "attr": "iButton",
-                            "label": "iButton",
+                            "title": "iButton",
                             "width": 60
                         },
                         {
                             "type": "number",
                             "attr": "interval",
-                            "label": "Interval (sec)",
-                            "title": "in seconds",
-                            "width": 80
+                            "title": "Poll interval(sec)",
+                            "min": 0,
+                            "width": 100
                         }
                     ]
                 }
