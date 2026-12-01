@@ -40,7 +40,7 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.0.0 (2026-12-01)
 - (@GermanBluefox) BREAKING: The adapter was refactored to TypeScript and the settings dialog to JsonConfig. Requires Node.js >= 22.19.0 and admin >= 7.6.17 now
 - (@GermanBluefox) The list of the sensors can be sorted and filtered by name, ID and property (#26)
 - (@GermanBluefox) Added Ukrainian translations
@@ -65,11 +65,6 @@ http://sourceforge.net/projects/owfs/
 ### 0.7.1 (2026-11-30)
 - (@GermanBluefox) The port of the owserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-
-### 0.7.0 (2022-04-25)
-* IMPORTANT: Requires now at least js-controller 2.0
-* (boellner) ignore 85 degree error value for file system too
-* (Apollon77) Add sentry for crash reporting
 
 ## License
 

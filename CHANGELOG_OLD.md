@@ -1,4 +1,9 @@
 # Older changes
+## 0.7.0 (2022-04-25)
+* IMPORTANT: Requires now at least js-controller 2.0
+* (boellner) ignore 85 degree error value for file system too
+* (Apollon77) Add sentry for crash reporting
+
 ## 0.6.4 (2020-01-26)
 * (CC1337) Added option to not log 85°C readings. They appear if a DS18B20 has a power failure and returns this initial register value.
 
