@@ -156,6 +156,7 @@ function processMessage(msg) {
                 let _client = null;
                 if (msg.message.config && msg.message.config.ip) {
                     adapter.log.debug(`Connect to ${msg.message.config.ip}:${msg.message.config.port}`);
+                    // a client of its own: the polling client must stay as it is
                     _client = getOWFSClient({host: msg.message.config.ip, port: msg.message.config.port});
                 } else if (msg.message.config && !msg.message.config.path) {
                     _client = client;
@@ -172,9 +173,10 @@ function processMessage(msg) {
                             for (let d = dirs.length - 1; d >= 0; d--) {
                                 if (!dirs[d] || dirs[d][0] !== '/') {
                                     dirs.splice(d, 1);
-                                } else {
-                                    dirs[d] = dirs[d].substring(1);
+                                    // dirs[d] is now the next entry (or undefined), which was already checked
+                                    continue;
                                 }
+                                dirs[d] = dirs[d].substring(1);
                                 // remove some constant entries
                                 if (ignoreDevices.includes(dirs[d]) || dirs[d].match(/^bus\./)) {
                                     dirs.splice(d, 1);
@@ -277,8 +279,8 @@ function writeWire(wire, value) {
             const pathFile = `${path1wire}/${wire.id}/${property}`;
 
             adapter.log.debug(`${pathFile} with "${val}"`);
-            // Write to file
-            fs.writeFile(pathFile, val, (err/*, written*/) => {
+            // Write to file. fs.writeFile throws ERR_INVALID_ARG_TYPE for a number, so it must be a string
+            fs.writeFile(pathFile, String(val), (err/*, written*/) => {
                 if (err) {
                     // Write error
                     adapter.log.warn(`Cannot write value of ${pathFile}: ${errorToString(err)}`);
@@ -301,9 +303,11 @@ function writeWire(wire, value) {
     }
 }
 
+// returns a new client and does not touch the client used for polling
+// (the "readdir" command of the configuration dialog may ask another server)
 function getOWFSClient(settings) {
     OWJS = OWJS || require('owjs');
-    client = new OWJS.Client(settings);
+    const client = new OWJS.Client(settings);
 
     client.list = function (path, callback) {
         this.send(path, null, OW_DIRALL).then(messages => {
@@ -344,9 +348,11 @@ function owfsParseFloat(s) {
 function readWire(wire) {
     if (wire.iButton && !wire.property) wire.property = 'r_address';
     if (wire) {
+        // an empty property means temperature (like for the path); `wire.property.includes()` threw for an unset property
+        const property = wire.property || 'temperature';
         if (client) {
-            adapter.log.debug(`Reading /${wire.id}/${wire.property || 'temperature'}`);
-            client.read(`/${wire.id}/${wire.property || 'temperature'}`, (err, result) => {
+            adapter.log.debug(`Reading /${wire.id}/${property}`);
+            client.read(`/${wire.id}/${property}`, (err, result) => {
                 if (result) {
                     result.value = result.value || '0';
                     result.value = result.value.trim();
@@ -358,23 +364,23 @@ function readWire(wire) {
                         adapter.setState(`wires.${wire._name}`, {val: true, ack: true, q: 0}); // sensor reports OK
                     } else {
                         // ALL is like "0,1"
-                        if (wire.property.includes('.ALL')) {
+                        if (property.includes('.ALL')) {
                             adapter.setState(`wires.${wire._name}`, {val: result.value || '', ack: true, q: 0});
                         } else
                         // PIO.0, PIO.1, PIO.A are boolean
-                        if (wire.property.includes('PIO') && !wire.property.includes('.BYTE')) {
+                        if (property.includes('PIO') && !property.includes('.BYTE')) {
                             adapter.setState(`wires.${wire._name}`, {val: result.value === '1' || result.value === 1, ack: true, q: 0});
                         } else {
                             // else some float value, e.g. temperature
                             let val = owfsParseFloat(result.value);
                             if (!isNaN(val)) {
                                 if (adapter.config.noStateChangeOn85C && val >= 84.999 && val <= 85.001) {
-                                    adapter.log.info(`Ignoring 85.0°C value of /${wire.id}/${wire.property || 'temperature'}: ${result.value}`);
+                                    adapter.log.info(`Ignoring 85.0°C value of /${wire.id}/${property}: ${result.value}`);
                                 } else {
                                     adapter.setState(`wires.${wire._name}`, {val: val, ack: true, q: 0});
                                 }
                             } else {
-                                adapter.log.info(`Cannot parse value of /${wire.id}/${wire.property || 'temperature'}: ${result.value}`);
+                                adapter.log.info(`Cannot parse value of /${wire.id}/${property}: ${result.value}`);
                                 if (!adapter.config.noStateChangeOnError) {
                                     adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x42}); // sensor reports nonsense
                                 }
@@ -388,12 +394,12 @@ function readWire(wire) {
                         if (!adapter.config.noStateChangeOnError) {
                             adapter.setState(`wires.${wire._name}`, {val: isBooleanWire(wire) ? false : 0, ack: true, q: 0x84}); // sensor reports error
                         }
-                        adapter.log.info(`Cannot read value of /${wire.id}/${wire.property || 'temperature'}: ${err}`);
+                        adapter.log.info(`Cannot read value of /${wire.id}/${property}: ${err}`);
                     }
                 }
             });
         } else {
-            const pathFile = `${path1wire}/${wire.id}/${wire.property || 'temperature'}`;
+            const pathFile = `${path1wire}/${wire.id}/${property}`;
             // Read from a file
             adapter.log.debug(`Reading ${pathFile}`);
             try {
@@ -404,18 +410,18 @@ function readWire(wire) {
                     adapter.setState(`wires.${wire._name}`, {val: true, ack: true, q: 0}); // sensor reports OK
                 } else {
                     // ALL is like "0,1"
-                    if (wire.property.includes('.ALL')) {
+                    if (property.includes('.ALL')) {
                         adapter.setState(`wires.${wire._name}`, {val: result || '', ack: true, q: 0});
                     } else
                     // PIO.0, PIO.1, PIO.A are boolean
-                    if (wire.property.includes('PIO') && !wire.property.includes('.BYTE')) {
+                    if (property.includes('PIO') && !property.includes('.BYTE')) {
                         adapter.setState(`wires.${wire._name}`, { val: result === '1', ack: true, q: 0 });
                     } else {
                         // else some float value, e.g. temperature
                         let val = owfsParseFloat(result);
                         if (!isNaN(val)) {
                             if (adapter.config.noStateChangeOn85C && val >= 84.999 && val <= 85.001) {
-                                    adapter.log.info(`Ignoring 85.0°C value of /${wire.id}/${wire.property || 'temperature'}: ${result.value}`);
+                                    adapter.log.info(`Ignoring 85.0°C value of ${pathFile}: ${result}`);
                                 } else {
                                     adapter.setState(`wires.${wire._name}`, {val: val, ack: true, q: 0});
                                 }
@@ -510,7 +516,8 @@ function createState(wire, callback) {
             obj.write   = false;
         }
 
-        if (wire.property.includes('PIO')) {
+        // an unset property means temperature, `wire.property.includes()` threw for it
+        if ((wire.property || '').includes('PIO')) {
             obj.type = 'boolean';
             obj.role = 'switch';
         }
@@ -546,7 +553,11 @@ function syncConfig(cb) {
                     continue;
                 }
 
-                adapter.config.wires[k]._name = (adapter.config.wires[k].name || adapter.config.wires[k].id).replace(/[.\s\/]+/g, '_');
+                // createState() replaces the forbidden characters in the ID as well. Without the same replacement here,
+                // a name with such a character got an object that was never written and was recreated on every start
+                adapter.config.wires[k]._name = (adapter.config.wires[k].name || adapter.config.wires[k].id)
+                    .replace(/[.\s\/]+/g, '_')
+                    .replace(adapter.FORBIDDEN_CHARS, '_');
                 configToAdd.push(`${adapter.namespace}.wires.${adapter.config.wires[k]._name}`);
             }
         }
@@ -629,8 +640,11 @@ function main() {
         }
     }
 
-    syncConfig();
+    // _name of every wire is set by syncConfig, and the states must exist before the first poll writes them
+    syncConfig(() => startPolling());
+}
 
+function startPolling() {
     if (!adapter.config.wires) {
         return;
     }
@@ -669,15 +683,21 @@ function main() {
 
     if (adapter.config.alarmInterval) {
         activeAlarm = false;
-        adapter.getObject('states.alarm', (err, obj) => {
-            !obj && adapter.createState('', 'states', 'alarm', false, {
+        // The adapter sets and listens to "alarm". The old call createState('', 'states', 'alarm', false, common) passed
+        // the common as native, so js-controller refused it (no role) and no object existed at all.
+        // Writable, because writing false resets the alarm (see stateChange)
+        adapter.setObjectNotExists('alarm', {
+            type: 'state',
+            common: {
+                name: 'alarm',
                 read: true,
-                write: false,
+                write: true,
                 desc: '1wire alarm indication',
                 type: 'boolean',
                 def: false,
                 role: 'state',
-            });
+            },
+            native: {},
         });
         alarmPollingTimer = setInterval(pollAlarm, adapter.config.alarmInterval);
     }

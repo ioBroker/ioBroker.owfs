@@ -42,6 +42,12 @@ http://sourceforge.net/projects/owfs/
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Fixed wrong value type (number instead of boolean) for PIO states on read/write errors and improved error logging (#161)
+- (@GermanBluefox) Fixed: writing a value in local mode (OWFS mount) crashed the adapter (`fs.writeFile` with a number)
+- (@GermanBluefox) Fixed: reading the addresses of another OWFS server in the configuration replaced the server used for polling
+- (@GermanBluefox) Fixed: the first poll ran before the states were created (in local mode it wrote to `wires.undefined`)
+- (@GermanBluefox) Fixed: the object of the state `alarm` was never created
+- (@GermanBluefox) Fixed: a sensor name with characters that are not allowed in object IDs got a state that was never updated
+- (@GermanBluefox) Fixed: a wire without a property crashed the adapter
 
 ### 0.7.4 (2026-11-30)
 - (@GermanBluefox) Publish to npm with trusted publishing. Version 0.7.3 was not published, because the npm token was no longer valid. This version contains the changes of 0.7.1 to 0.7.3
