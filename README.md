@@ -40,6 +40,19 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) BREAKING: The adapter was refactored to TypeScript and the settings dialog to JsonConfig. Requires Node.js >= 22.19.0 and admin >= 7.6.17 now
+- (@GermanBluefox) The list of the sensors can be sorted and filtered by name, ID and property (#26)
+- (@GermanBluefox) Added Ukrainian translations
+- (@GermanBluefox) Reading a file of the OWFS mount no longer blocks the process
+- (@GermanBluefox) Fixed wrong value type (number instead of boolean) for PIO states on read/write errors and improved error logging (#161)
+- (@GermanBluefox) Fixed: writing a value in local mode (OWFS mount) crashed the adapter (`fs.writeFile` with a number)
+- (@GermanBluefox) Fixed: reading the addresses of another OWFS server in the configuration replaced the server used for polling
+- (@GermanBluefox) Fixed: the first poll ran before the states were created (in local mode it wrote to `wires.undefined`)
+- (@GermanBluefox) Fixed: the object of the state `alarm` was never created
+- (@GermanBluefox) Fixed: a sensor name with characters that are not allowed in object IDs got a state that was never updated
+- (@GermanBluefox) Fixed: a wire without a property crashed the adapter
+
 ### 0.7.4 (2026-11-30)
 - (@GermanBluefox) Publish to npm with trusted publishing. Version 0.7.3 was not published, because the npm token was no longer valid. This version contains the changes of 0.7.1 to 0.7.3
 
