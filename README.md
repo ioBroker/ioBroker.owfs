@@ -13,9 +13,7 @@
 
 ## *One wire file system* adapter for ioBroker.
 
-Supported
-
-This adapter uses the owfs library from https://www.npmjs.com/package/owjs and accordingly requires owfs server.
+The adapter reads the 1-Wire sensors either from an owserver via TCP (library [owjs](https://www.npmjs.com/package/owjs)) or from a local OWFS mount (option "Use local OWFS").
 
 ## Install OWFS Linux
 
@@ -34,12 +32,15 @@ This command starts the 1wire server on local port 4304.
 
 `owfs -C -m /mnt/1wire --allow_other`
 
-Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire`
+Before that, create the directory */mnt/1wire* with the command `mkdir /mnt/1wire`.
 
 ## Install OWFS windows
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@Apollon77) Revised all texts and the translations
+
 ### 1.0.0 (2026-12-01)
 - (@GermanBluefox) BREAKING: The adapter was refactored to TypeScript and the settings dialog to JsonConfig. Requires Node.js >= 22.19.0 and admin >= 7.6.17 now
 - (@GermanBluefox) The list of the sensors can be sorted and filtered by name, ID and property (#26)
