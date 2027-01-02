@@ -9,7 +9,7 @@
     "Port of OWFS Server": "Porta do servidor OWFS",
     "Default poll interval(sec)": "Intervalo de consulta padrão (s)",
     "How often the inputs will be read (in seconds)": "Frequência de leitura dos sensores, em segundos. Vale para todos os sensores sem intervalo de consulta próprio.",
-    "Alarm poll interval(msec, 0 = off)": "Intervalo de consulta de alarmes (ms, 0 = desativado)",
+    "Alarm poll interval(msec, 0 = off)": "Intervalo de consulta de alarmes (ms, 0 = desativado, somente com montagem OWFS)",
     "No state change on error": "Sem alteração de estado em caso de erro",
     "No state change on 85°C reading (initial state of DS18B20 in case of power failure)": "Sem alteração de estado com uma leitura de 85 °C (valor de ligação do DS18B20, p. ex. após uma queda de energia)",
     "Read addresses": "Ler endereços",

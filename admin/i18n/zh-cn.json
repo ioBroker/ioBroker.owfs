@@ -9,7 +9,7 @@
     "Port of OWFS Server": "OWFS 服务器的端口",
     "Default poll interval(sec)": "默认轮询间隔（秒）",
     "How often the inputs will be read (in seconds)": "读取传感器的频率，单位为秒。适用于所有未设置自身轮询间隔的传感器。",
-    "Alarm poll interval(msec, 0 = off)": "报警轮询间隔（毫秒，0 = 关闭）",
+    "Alarm poll interval(msec, 0 = off)": "报警轮询间隔（毫秒，0 = 关闭，仅限 OWFS 挂载）",
     "No state change on error": "出错时不更改状态",
     "No state change on 85°C reading (initial state of DS18B20 in case of power failure)": "读数为 85 °C 时不更改状态（DS18B20 上电时的初始值，例如停电后）",
     "Read addresses": "读取地址",

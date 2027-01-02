@@ -9,7 +9,7 @@
     "Port of OWFS Server": "Порт сервера OWFS",
     "Default poll interval(sec)": "Интервал опроса по умолчанию (с)",
     "How often the inputs will be read (in seconds)": "Как часто считываются датчики, в секундах. Действует для всех датчиков без собственного интервала опроса.",
-    "Alarm poll interval(msec, 0 = off)": "Интервал опроса тревог (мс, 0 = выкл.)",
+    "Alarm poll interval(msec, 0 = off)": "Интервал опроса тревог (мс, 0 = выкл., только с точкой монтирования OWFS)",
     "No state change on error": "Не изменять состояние при ошибке",
     "No state change on 85°C reading (initial state of DS18B20 in case of power failure)": "Не изменять состояние при показании 85 °C (значение DS18B20 после включения, например после сбоя питания)",
     "Read addresses": "Считать адреса",
